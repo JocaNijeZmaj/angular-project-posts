@@ -1,27 +1,39 @@
-# JJproject
+# Angular Posts
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.1.1.
+A small Angular 14 learning project that lists posts and their comments from [JSONPlaceholder](https://jsonplaceholder.typicode.com/), with forms for adding both.
 
-## Development server
+## Implementation highlights
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Routing with a redirect, a parameterised `comments/post/:postId` route and a wildcard not-found page ([routes](src/app/app-routing.module.ts))
+- A shared [service](src/app/posts.service.ts) that fetches data with `HttpClient` and passes new entries between components through RxJS `Subject`s
+- Template-driven forms with required, minimum-length and email-pattern validation ([comment form](src/app/comment-post/comment-post.component.html))
+- Typed [post and comment models](src/app/posts.ts)
 
-## Code scaffolding
+| Route | View |
+| --- | --- |
+| `/posts` | Post list and add-post form |
+| `/comments` | Posts with a button to open each one's comments |
+| `/comments/post/:postId` | One post's comments and add-comment form |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Run locally
 
-## Build
+Requires a Node.js version supported by Angular 14 (for example Node 16) and npm.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```sh
+npm ci
+npm start
+```
 
-## Running unit tests
+Open `http://localhost:4200`. `npm run build` writes to `dist/jjproject`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Limitations
 
-## Running end-to-end tests
+- New posts and comments exist only in memory; nothing is sent to the API, and a reload discards them.
+- Comments are filtered in the browser after downloading the whole collection.
+- There are no navigation links between the two sections and no loading or error states.
+- Subscriptions to the new-entry streams are never released, so revisiting a view can add an entry more than once.
+- The only [spec](src/app/posts.service.spec.ts) does not provide `HttpClient`, so it is expected to fail as written.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Author
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Jovan Jovanovic, per the Git history.
